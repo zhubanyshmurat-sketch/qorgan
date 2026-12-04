@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Mektep_Qalqan_Foto_Panel%20(5).html"
+    }
+  ]
+}

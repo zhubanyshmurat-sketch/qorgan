@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мектеп қалқан</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#191c23;--line:#30343e;--text:#f6f7fb;--muted:#b3b9c6;--lime:#d2f778;--gold:#ffcc76}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.48 system-ui,sans-serif}button,input,select{font:inherit}button,input,select{border:1px solid var(--line);border-radius:9px;background:#222630;color:var(--text);padding:8px 12px}button{cursor:pointer}button:hover{border-color:var(--lime)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}button:disabled{opacity:.55;cursor:progress}.shell{max-width:1440px;margin:auto;padding:0 30px 40px}header{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:21px 0;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:750;display:flex;align-items:center;gap:10px}.mark{width:29px;height:30px;display:inline-grid;place-items:center;color:#141915;background:var(--lime);clip-path:polygon(50% 0,100% 22%,91% 71%,50% 100%,9% 71%,0 22%)}.badge{border:1px solid #465435;color:var(--lime);background:#252c20;padding:5px 10px;border-radius:100px;font-size:.85rem}.intro{padding:26px 0 20px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,3.7vw,2.65rem);letter-spacing:-.048em}h2{font-size:1.14rem}h3{font-size:1rem}.muted{color:var(--muted)}.intro p{margin-top:5px}.tabs,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tabs{margin-bottom:16px}.tabs button[aria-pressed=true],.primary{background:var(--lime);color:#141915;border-color:var(--lime);font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.panel-title{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.feeds{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 12px 12px}.camera{min-width:0;position:relative;border-radius:9px;overflow:hidden;background:#141a20;border:1px solid var(--line)}.camera.active{border-color:var(--lime)}canvas,video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#141a20}.feed-title{position:absolute;left:8px;top:8px;pointer-events:none;background:#11151ee8;padding:4px 8px;border-radius:5px;font-size:.81rem}.camera .foot{background:#20242c;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.84rem}.foot label{min-width:0}.foot input{padding:4px;width:100%;min-width:0;margin-top:4px;font-size:.8rem}.foot input[type=time]{width:7rem}.clock{font-variant-numeric:tabular-nums;color:var(--lime)}.player{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:0 12px 12px}.player input{width:100%;accent-color:var(--lime)}.findings{padding:0 15px 15px}.signal{padding:12px;border:1px solid #654e30;background:#322a22;border-radius:9px;color:var(--gold)}.signal p{color:#eee0cf;margin-top:4px}.signal.quiet{background:#242a31;border-color:var(--line);color:var(--text)}.signal.quiet p{color:var(--muted)}.section{padding-top:15px}.section>p{margin-top:3px;font-size:.9rem}.route{display:grid;gap:6px;margin-top:8px}.route button{display:flex;gap:8px;justify-content:space-between;text-align:left;background:#21252e}.route button.current{border-color:var(--lime)}.route button time{white-space:nowrap;color:var(--lime);font-variant-numeric:tabular-nums}.findings .controls{margin-top:10px}.status{margin-top:8px;color:var(--muted)}.info{margin-top:15px;padding:12px 15px}summary{cursor:pointer;color:var(--lime)}details p{margin-top:7px}.archive-tools{margin:0 0 14px;padding:12px;display:grid;gap:8px}.archive-tools input[type=time]{max-width:10rem}.archive-tools label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.archive-tools p{font-size:.9rem}.hide,[hidden]{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.intro{align-items:start}.shell{padding:0 16px 26px}}@media(max-width:470px){.intro{display:block}.intro>.controls{margin-top:12px}.feeds{grid-template-columns:1fr}.panel-title{flex-wrap:wrap}}
+
+.camera-pages{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.camera-pages button[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+.search-photo{display:grid;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.search-photo label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.search-photo .photo-input label{display:grid;width:100%;font-weight:650}
+.search-photo p{font-size:.9rem}
+@media(max-width:850px){.archive-layout #inspection-panel{order:-1}}
+.photo-preview{width:min(100%,360px);aspect-ratio:auto;max-height:250px;border:1px solid var(--line);border-radius:9px}
+.photo-preview:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.progress{width:min(100%,450px);accent-color:var(--lime)}
+.route button{align-items:center}.route button img{width:56px;height:34px;object-fit:cover;border-radius:4px}.route button .hit-name{flex:1;overflow-wrap:anywhere}
+.photo-input{max-width:100%}.photo-input input{min-width:0;max-width:100%}
+
+.bulk-upload{display:grid;gap:8px;padding-bottom:4px}
+.bulk-upload input{max-width:100%}
+.video-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:5px}
+.video-list li{min-width:0;padding:6px 9px;border-radius:7px;background:#222630;overflow-wrap:anywhere;font-size:.875rem}
+.video-list li span{color:var(--muted)}
+.archive-options{margin-top:4px}.archive-options>.controls{margin-top:8px}
+.hit-meta{display:grid;gap:2px;justify-items:end}.hit-score{color:var(--lime);font-variant-numeric:tabular-nums}
+.route{max-height:490px;overflow:auto;padding-right:3px}
+.bulk-upload input::file-selector-button,#photo::file-selector-button{background:var(--lime);color:#141915;border:0;border-radius:5px;padding:6px 10px;margin-inline-end:10px;font:inherit;font-weight:700;cursor:pointer}
+.video-disclosure>.bulk-upload{margin-top:12px}
+.video-disclosure>summary,.history-panel>summary{font-size:1.06rem;font-weight:700}
+.history-panel{border:1px solid var(--line);border-radius:9px;padding:10px;margin:0 0 14px}
+.history-list{display:grid;gap:7px;margin-top:8px}
+.history-entry{background:#222630;border-radius:7px;padding:7px 9px}
+.history-entry>summary{font-size:.9rem;overflow-wrap:anywhere}
+.history-entry p,.history-panel p{font-size:.875rem}
+.history-actions{margin-top:8px}
+.history-results{max-height:235px}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="brand"><span class="mark" aria-hidden="true">✓</span> Мектеп қалқан</div><span class="badge">AI Software · InnoFest</span></header>
+<main>
+<div class="intro"><div><h1 id="page-title">Видеодан фото бойынша іздеу</h1><p class="muted" id="page-description">Видеолар мен суретті жүктеп, ұқсас кадрларды табыңыз.</p></div><div class="controls"><button id="demo-photo">Суретпен іздеу демосы</button><button id="mode" aria-controls="archive-tools" aria-expanded="true">Сынақ демосын ашу</button></div></div>
+<nav id="scenarios" class="tabs" aria-label="Сынақ сценарийлері"></nav>
+<section class="archive-tools panel" id="archive-tools">
+<details class="video-disclosure" id="video-disclosure">
+<summary>Видеоларды ашу</summary>
+<div class="bulk-upload">
+<p class="muted">Төрт видеоны бірге таңдаңыз. 16 файлға дейін ашуға болады. Жаңа топ таңдағанда тізім ауысады. Файлдар браузерде өңделеді.</p>
+<div class="controls"><label>Видео файлдары <input type="file" id="bulk-videos" multiple accept="video/*,.mp4,.webm"></label></div>
+<p id="video-status" class="status" role="status">Видео таңдалмады.</p>
+<ul id="video-list" class="video-list" aria-label="Ашылған видео файлдары"></ul>
+</div>
+</details>
+<details class="archive-options"><summary>Камера уақыты бойынша құралдар</summary>
+<div class="controls"><label>Іздеу уақыты <input id="lookup" type="time" step="1" value="10:25:06"></label><button id="align">Осы уақыттан ашу</button><button id="scan">Камерадағы қозғалысты талдау</button></div>
+</details>
+</section>
+<div class="layout archive-layout" id="camera-layout">
+<section class="panel" aria-label="Камералар">
+<div class="panel-title"><h2>Камералар</h2><span class="badge" id="source">Сынақ анимациясы</span></div>
+<nav id="camera-pages" class="camera-pages" aria-label="Камера топтары"></nav><div class="feeds" id="feeds"></div>
+<div class="player" id="player"><button id="play">Ойнату</button><input id="timeline" type="range" min="0" max="13" step=".05" value="5" aria-label="Демо уақыты"><time id="clock" class="clock"></time></div>
+</section>
+<aside class="panel" id="inspection-panel" aria-labelledby="inspection-title">
+<div class="panel-title"><h2 id="inspection-title">Видеолардан фото бойынша іздеу</h2><span id="inspection" class="muted">Қаралмаған</span></div>
+<div class="findings">
+<section class="search-photo" id="photo-search-panel" aria-labelledby="inspection-title">
+<p class="muted" id="photo-help">Іздейтін адамның суретін жүктеп, «Осы видеолардан іздеу» батырмасын басыңыз.</p>
+<div class="controls photo-input"><label>Сурет <input type="file" id="photo" accept="image/*"></label><button id="clear-photo" hidden>Суретті алып тастау</button></div>
+<canvas id="photo-preview" class="photo-preview" role="img" aria-label="Жүктелген сурет" hidden></canvas>
+<div class="controls"><label>Ең аз ұқсастық <select id="similarity-min"><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option></select></label><label>Кадр тексеру аралығы <select id="sample-step"><option value="0.25">0,25 секунд</option><option value="0.5">0,5 секунд</option><option value="1">1 секунд</option><option value="2">2 секунд</option><option value="5">5 секунд</option></select></label><button id="search-photo" class="primary" aria-describedby="photo-status">Осы видеолардан іздеу</button><button id="cancel-photo" hidden>Іздеуді тоқтату</button></div>
+<progress id="photo-progress" class="progress" aria-label="Іздеу барысы" hidden></progress>
+<p id="photo-status" class="status" role="status">Кемінде бір камера жазбасын және үлгі суретті ашыңыз.</p>
+</section>
+<details class="history-panel" id="search-history">
+<summary>Іздеу тарихы<span id="history-count"></span></summary>
+<p class="muted" id="history-description"></p>
+<p class="muted" id="history-empty">Іздеу тарихы әзірге бос.</p>
+<div class="history-list" id="history-list"></div>
+<p class="status" id="history-status" role="status"></p>
+<div class="history-actions"><button id="history-clear" hidden>Тарихты тазарту</button></div>
+</details>
+<div id="signal" class="signal" aria-live="polite"><h3 id="signal-title"></h3><p id="signal-reason"></p></div>
+<div class="section"><h3 id="route-title">Байланысты кадрлар</h3><p id="route-caption" class="muted">Сынақтағы оқиға көрінетін кадрды басып ашыңыз.</p><div id="route" class="route"></div></div>
+<div class="section"><h3>Жауапты қызметкердің шешімі</h3><div class="controls"><button id="review" class="primary">Қаралды</button><button id="follow">Қосымша тексеру</button></div><p id="decision" class="status" aria-live="polite"></p></div>
+</div></aside>
+</div>
+<details class="panel info"><summary>Демо қалай жұмыс істейді?</summary><p class="muted">Сынақ анимациясында ЖИ жіктеуі қозғалыс жылдамдығы, жақындық, бағыттың ауысуы және нысан өзгерісі сияқты сандық белгілерді пайдаланады. Жақын үлгілер әдісі алдын ала дайындалған сандық сынақ мысалдарын жіктейді. Жекелеген дабыл буллингтің дәлелі бола алмайды.</p><p class="muted">Жүктелген бейнелерде кадр айырмасы арқылы қозғалысы көп үзінділер белгіленеді. Камералардың басталу уақыты арқылы іздеу синхрондалады. Іздеу суреттің орталық және төменгі бөлігіндегі түс пен пішінді кадрлармен әртүрлі масштабта, айнадағы бейнесімен және жарық айырмасын ескеріп салыстырады. Ұқсас заттар да нәтижеге түсуі мүмкін. Адамды жауапты қызметкер кадрларды қарап анықтайды. Шешімдер осы ашық қойындыда ғана сақталады.</p></details>
+</main></div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const cameras = ['Кіреберіс','Дәліз','Баспалдақ','Терезе маңы',
+  'Дәліз 2','Асхана алды','Спортзал алды','Аула',
+  'Вестибюль','Баспалдақ 2','Кітапхана алды','Қосалқы есік',
+  'Дәліз 3','Акт залы алды','Аула 2','Шығаберіс'];
+const pageSize=4;
+const cameraName=index=>'CAM '+String(index+1).padStart(2,'0')+' · '+cameras[index];
+const sampleRoute=new Map([[0,2],[4,5],[9,8],[15,11]]);
+const shirtColor='#dc633c';
+const trousersColor='#694087';
+const scenarioList = [
+  {name:'Дәлізде жүгіру', kind:1, route:[2,5,8,11], features:[.85,.12,.35,.03,.02]},
+  {name:'Төбелес қаупі', kind:2, route:[1,4,8,11], features:[.63,.92,.76,.12,.08]},
+  {name:'Буллинг белгісі', kind:3, route:[2,5,8,12], features:[.26,.81,.31,.83,.05]},
+  {name:'Терезеге соққы', kind:4, route:[1,4,7,10], features:[.68,.14,.49,.07,.94]},
+  {name:'Мүліктің бүлінуі', kind:5, route:[2,5,8,11], features:[.34,.18,.20,.13,.77]},
+  {name:'Қалыпты қозғалыс', kind:0, route:[2,5,8,11], features:[.22,.14,.17,.03,.04]}
+];
+const labels = [
+  ['Қалыпты қозғалыс','Сынақта қарқынды қозғалыс немесе нысан өзгерісі байқалмады.'],
+  ['Жүгіру белгісі','Сынақтағы қозғалыс жылдамдығы жоғары.'],
+  ['Төбелеске ұқсас қозғалыс','Сынақта екі адам жақын тұрып, күрт қозғалды.'],
+  ['Буллингке қатысты тексеру сигналы','Сынақта бір адамға қайта-қайта жақындап, жолын бөгейтін қимыл көрінді. Мән-жайды қызметкер тексереді.'],
+  ['Терезенің зақымдану белгісі','Сынақта терезе тұсында күрт қимыл мен нысан өзгерісі байқалды.'],
+  ['Мүліктің бүліну белгісі','Сынақтағы нысан пішіні өзгерді. Себебін қызметкер қарайды.']
+];
+const training = [
+  [[.15,.20,.10,.02,.05],[.30,.17,.20,.08,.06]],
+  [[.92,.09,.28,.02,.02],[.77,.20,.44,.04,.09]],
+  [[.66,.89,.81,.15,.07],[.72,.80,.66,.20,.13]],
+  [[.24,.89,.31,.93,.05],[.43,.73,.42,.71,.08]],
+  [[.79,.08,.52,.05,.99],[.55,.22,.51,.11,.91]],
+  [[.29,.17,.22,.12,.84],[.41,.27,.14,.08,.69]]
+].flatMap((examples, label) => examples.map(vector => ({vector,label})));
+function classify(features) {
+  return training.map(({vector,label}) => ({
+    label,
+    distance: vector.reduce((sum,value,index) => sum + (value - features[index]) ** 2, 0)
+  })).sort((first,second) => first.distance-second.distance)[0].label;
+}
+const base = 10*3600+25*60;
+const timeText = seconds => new Date((seconds % 86400)*1000).toISOString().slice(11,19);
+const parseTime = value => value.split(':').reduce((s,part)=>s*60+Number(part),0) * (value.length===5?60:1);
+const elements = [];
+const decisions = new Map();
+let current = 0, activeCamera = 1, position = 5, playing = false, archive = false, scanning = false;
+let cameraPage=0, samplePhoto=false, sampleMatches=null;
+let lastTick, animationFrame, archiveResult = {title:'Жазбаларды ашыңыз',reason:'16 камераға дейін бейне қосуға болады.',hits:[],quiet:true,revision:0};
+function bg(ctx,index){
+  const palettes=[['#40515b','#adbcbb'],['#34475d','#9fbabf'],['#4a4b5b','#bac1ca'],['#43565a','#bfc9bf']];
+  const [wall,light]=palettes[index%palettes.length];
+  ctx.fillStyle='#171f27';ctx.fillRect(0,0,480,270);
+  ctx.fillStyle=wall;ctx.fillRect(0,23,480,180);
+  ctx.fillStyle='#606c72';ctx.beginPath();ctx.moveTo(157,145);ctx.lineTo(327,145);ctx.lineTo(480,270);ctx.lineTo(0,270);ctx.fill();
+  ctx.fillStyle='#76878e';ctx.fillRect(157,55,170,90);
+  ctx.strokeStyle='#333e46';ctx.lineWidth=2;
+  for(let n=0;n<=5;n++){
+    ctx.beginPath();ctx.moveTo(160+n*32,145);ctx.lineTo(n*96,270);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,159+n*n*4);ctx.lineTo(480,159+n*n*4);ctx.stroke();
+  }
+  ctx.fillStyle='#252e38';ctx.fillRect(36,82,56,116);ctx.fillRect(195,76,48,69);
+  ctx.fillStyle=light;ctx.fillRect(40,87,48,72);ctx.fillRect(201,81,36,43);
+  ctx.strokeStyle='#34404b';ctx.lineWidth=4;ctx.strokeRect(337,67,104,74);
+  ctx.fillStyle=light;ctx.fillRect(339,69,100,70);
+  ctx.beginPath();ctx.moveTo(389,69);ctx.lineTo(389,139);ctx.moveTo(339,102);ctx.lineTo(439,102);ctx.stroke();
+  ctx.fillStyle='#363b44';ctx.fillRect(303,141,19,33);
+  if(index===2){
+    ctx.strokeStyle='#c1bfbb';ctx.lineWidth=4;
+    for(let y=163;y<187;y+=6){ctx.beginPath();ctx.moveTo(252,y);ctx.lineTo(319,y);ctx.stroke()}
+  }
+}
+function actor(ctx,x,y,color,stride,phase,trousers){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#131b24a0';ctx.beginPath();ctx.ellipse(2,4,19,5,0,0,7);ctx.fill();
+  ctx.strokeStyle='#232d3b';ctx.lineWidth=6;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-6,-19);ctx.lineTo(-6-stride,-1);ctx.moveTo(6,-19);ctx.lineTo(6+stride,-1);ctx.stroke();
+  if(trousers){ctx.fillStyle=trousers;ctx.fillRect(-10,-19,20,20)}
+  ctx.fillStyle=color;ctx.fillRect(-12,-45,24,28);
+  ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-9,-41);ctx.lineTo(-17+phase,-27);ctx.moveTo(9,-41);ctx.lineTo(18+phase,-29);ctx.stroke();
+  ctx.fillStyle='#c8c4b6';ctx.beginPath();ctx.arc(0,-55,8,0,7);ctx.fill();ctx.restore();
+}
+function drawCamera(item,index,seconds=position){
+  const ctx=item.ctx, scenario=scenarioList[current];
+  bg(ctx,index);
+  const eventTime=samplePhoto?sampleRoute.get(index):scenario.route[index];
+  const delta=seconds-eventTime;
+  const near=Math.abs(delta)<2.8;
+  const focal=index===(scenario.kind===4?3:scenario.kind===5?2:1);
+  if(samplePhoto){
+    if(near) actor(ctx,245+delta*36,211,shirtColor,Math.sin(delta*8)*4,0,trousersColor);
+    if(!near) {
+      const similarShirt=index===2 || index===7;
+      actor(ctx,120+Math.sin(seconds)*28,214,similarShirt?shirtColor:'#82b8e4',Math.sin(seconds*6)*4,0,'#3f88af');
+    }
+    item.time.textContent=timeText(base+seconds);
+    return;
+  }
+  if(near){
+    const speed=scenario.kind===1?67:36;
+    const x=245+delta*speed;
+    actor(ctx,x,211,'#d2f778',Math.sin(delta*9)*6,Math.sin(delta*8)*4);
+    if(scenario.kind===2 || scenario.kind===3){
+      const gap=focal?30:57;
+      actor(ctx,x+gap+Math.cos(delta*4)*7,216,'#e2a66f',Math.sin(delta*7)*5,focal?Math.sin(delta*8)*8:0);
+    }
+    if(focal && scenario.kind!==0 && Math.abs(delta)<1){
+      ctx.strokeStyle='#d2f778';ctx.lineWidth=2;ctx.strokeRect(x-23,144,scenario.kind===2||scenario.kind===3?79:47,74);
+    }
+  }
+  if(focal && delta>=0 && scenario.kind===4){
+    ctx.strokeStyle='#fff1bb';ctx.lineWidth=2;ctx.beginPath();
+    ctx.moveTo(409,97);ctx.lineTo(396,74);ctx.moveTo(409,97);ctx.lineTo(437,91);ctx.moveTo(409,97);ctx.lineTo(429,128);ctx.moveTo(409,97);ctx.lineTo(403,128);ctx.moveTo(409,97);ctx.lineTo(389,107);ctx.stroke();
+  }
+  if(focal && delta>=0 && scenario.kind===5){
+    ctx.fillStyle=wallFloor(ctx);
+    ctx.fillRect(303,141,19,33);ctx.fillStyle='#232b32';ctx.fillRect(293,175,40,13);
+  }
+  item.time.textContent=timeText(base+seconds);
+}
+function wallFloor(ctx){
+  const shade=ctx.createLinearGradient(0,141,0,174);
+  shade.addColorStop(0,'#76878e');shade.addColorStop(1,'#606c72');return shade;
+}
+function highlight(){
+  elements.forEach((item,index)=>item.box.classList.toggle('active',index===activeCamera));
+  for(const button of byId('route').children) button.classList.toggle('current',Number(button.dataset.camera)===activeCamera);
+}
+function selectPage(page){
+  cameraPage=page;
+  for(const [index,item] of elements.entries()) item.box.hidden=Math.floor(index/pageSize)!==page;
+  for(const [index,button] of Array.from(byId('camera-pages').children).entries()){
+    button.setAttribute('aria-pressed',String(index===page));
+  }
+  if(!archive) renderFrame();
+}
+function focusCamera(index){
+  activeCamera=index;
+  selectPage(Math.floor(index/pageSize));
+  highlight();
+}
+function renderFrame(){
+  const start=cameraPage*pageSize;
+  for(let index=start;index<start+pageSize;index++) drawCamera(elements[index],index);
+  byId('timeline').value=position;
+  byId('clock').textContent=timeText(base+position);
+  highlight();
+}
+function pauseDemo(){playing=false;cancelAnimationFrame(animationFrame);byId('play').textContent='Ойнату';lastTick=undefined}
+function animate(now){
+  if(!playing) return;
+  if(lastTick!==undefined) position=Math.min(13,position+(now-lastTick)/1000);
+  lastTick=now;renderFrame();
+  if(position<13) animationFrame=requestAnimationFrame(animate); else pauseDemo();
+}
+function demoEvent(){
+  if(samplePhoto) return sampleMatches;
+  const scenario=scenarioList[current];
+  const label=classify(scenario.features);
+  const [title,reason]=labels[label];
+  return {title,reason,quiet:label===0,hits:scenario.route.map((seconds,camera)=>({camera,seconds,stamp:base+seconds,note:cameras[camera]}))};
+}
+function decisionKey(){return archive?'archive-'+archiveResult.revision:samplePhoto?'demo-photo':'demo-'+current}
+function renderDecision(){
+  const value=decisions.get(decisionKey());
+  byId('inspection').textContent=value??'Қаралмаған';
+  byId('review').disabled=byId('follow').disabled=archive&&!archiveResult.hits.length;
+  byId('decision').textContent=value?'Шешім осы сеанста белгіленді.':'Кадрларды қарап, шешім таңдаңыз.';
+}
+function renderFindings(){
+  const result=archive?archiveResult:demoEvent();
+  byId('signal-title').textContent=result.title;
+  byId('signal-reason').textContent=result.reason;
+  byId('signal').classList.toggle('quiet',result.quiet);
+  byId('route-title').textContent=archive||samplePhoto?'Табылған үзінділер':'Байланысты кадрлар';
+  byId('route-caption').textContent=archive?'Кадрды ашу үшін уақытын басыңыз. Талдау үшін қажетті бейнені таңдаңыз.':'Сынақтағы оқиға көрінетін кадрды басып ашыңыз.';
+  byId('route').replaceChildren(...result.hits.map(hit=>{
+    const button=document.createElement('button');
+    const text=document.createElement('span');
+    const time=document.createElement('time');
+    text.textContent=hit.note;
+    text.className='hit-name';
+    if(hit.thumbnail){const img=document.createElement('img');img.src=hit.thumbnail;img.alt='';button.append(img);}
+    time.textContent=hit.stamp===undefined?videoTime(hit.seconds,true):timeText(hit.stamp);
+    button.append(text);
+    if(archive&&Number.isFinite(hit.score)){
+      const meta=document.createElement('span');
+      meta.className='hit-meta';
+      const score=document.createElement('strong');
+      score.className='hit-score';
+      score.textContent=scoreText(hit.score);
+      score.setAttribute('aria-label','Ұқсастық балы '+score.textContent);
+      meta.append(score,time);
+      button.append(meta);
+    }else button.append(time);
+    button.dataset.camera=hit.camera;
+    button.addEventListener('click',()=>{
+      if(archive)openClipAt(hit.camera,hit.seconds);
+      else{focusCamera(hit.camera);pauseDemo();position=hit.seconds;renderFrame()}
+    });
+    return button;
+  }));
+  highlight();renderDecision();
+}
+function openClipAt(camera,seconds){
+  focusCamera(camera);
+  const video=elements[camera].video;
+  video.pause();
+  video.currentTime=seconds;
+  video.scrollIntoView({block:'nearest'});
+}
+function scoreText(score){
+  return (Math.floor(score*1000)/10).toLocaleString('kk-KZ')+'%';
+}
+function updateArchive(title,reason,hits=[],quiet=true){
+  decisions.delete('archive-'+archiveResult.revision);
+  archiveResult={title,reason,hits,quiet,revision:archiveResult.revision+1};
+  if(archive) renderFindings();
+}
+function selectedCamera(){
+  const selected=elements[activeCamera];
+  if(!selected.box.hidden && selected.video.readyState>=1) return activeCamera;
+  const visible=elements.findIndex(item=>!item.box.hidden && item.video.readyState>=1);
+  return visible>=0?visible:elements.findIndex(item=>item.video.readyState>=1);
+}
+function alignClips(){
+  if(!byId('lookup').value) return;
+  const stamp=parseTime(byId('lookup').value);
+  const hits=[];
+  elements.forEach((item,camera)=>{
+    if(item.video.readyState<1 || !item.start.value) return;
+    const offset=(stamp-parseTime(item.start.value)+86400)%86400;
+    if(offset>=item.video.duration) return;
+    item.video.pause();item.video.currentTime=offset;
+    hits.push({camera,stamp,seconds:offset,note:cameras[camera]});
+  });
+  if(hits.length) focusCamera(hits[0].camera);
+  updateArchive(hits.length?'Уақыт бойынша сәйкестік':'Осы уақытқа жазба табылмады',
+    hits.length?'Бір уақытқа сәйкес келген камера кадрлары ашылды.':'Бейненің басталу уақытын және ұзақтығын тексеріңіз.',hits);
+}
+function seek(video,seconds){
+  return new Promise((resolve,reject)=>{
+    const cleanup=()=>{clearTimeout(timeout);video.removeEventListener('seeked',done);video.removeEventListener('error',fail)};
+    const done=()=>{cleanup();resolve()};
+    const fail=()=>{cleanup();reject(new Error('seek'))};
+    const timeout=setTimeout(fail,2200);
+    video.addEventListener('seeked',done);video.addEventListener('error',fail);
+    video.currentTime=seconds;
+  });
+}
+async function scanClip(){
+  const camera=selectedCamera();
+  if(camera<0){updateArchive('Бейне қажет','Алдымен кемінде бір камера жазбасын ашыңыз.');return}
+  const item=elements[camera];
+  if(!item.start.value){updateArchive('Басталу уақытын енгізіңіз',cameras[camera]+' жазбасының басталу уақытын көрсетіңіз.');return}
+  const video=item.video;
+  video.pause();
+  const analysis=document.createElement('canvas');
+  analysis.width=80;analysis.height=45;
+  const ctx=analysis.getContext('2d',{willReadFrequently:true});
+  const stamp=parseTime(item.start.value);
+  const start=Math.min(Math.floor(video.currentTime),Math.max(0,Math.floor(video.duration)-1));
+  const end=Math.min(video.duration-.05,start+20);
+  const hits=[];
+  let previous, lastHit=-10;
+  setSearching(true);
+  updateArchive('Қозғалыс талданып жатыр',cameras[camera]+' бейнесінің таңдалған жерінен 20 секундқа дейін.');
+  try {
+    for(let seconds=start;seconds<=end;seconds+=.4){
+      if(Math.abs(video.currentTime-seconds)>.02 || video.readyState<2) await seek(video,seconds);
+      ctx.drawImage(video,0,0,80,45);
+      const pixels=ctx.getImageData(0,0,80,45).data;
+      let changed=0;
+      if(previous){
+        for(let index=0;index<pixels.length;index+=4){
+          const delta=Math.abs(pixels[index]-previous[index])+Math.abs(pixels[index+1]-previous[index+1])+Math.abs(pixels[index+2]-previous[index+2]);
+          if(delta>105) changed++;
+        }
+        if(changed/(80*45)>.09 && seconds-lastHit>=1.2){
+          hits.push({camera,stamp:stamp+seconds,seconds,note:cameras[camera]+' · қозғалыс'});
+          lastHit=seconds;
+        }
+      }
+      previous=pixels;
+    }
+    focusCamera(camera);video.currentTime=hits[0]?.seconds??start;
+    updateArchive(hits.length?'Қозғалысы көп үзінділер':'Айқын өзгеріс байқалмады',
+      hits.length?'Кадр өзгерісі белгіленді. Үзіндіні ашып, себебін тексеріңіз.':'Талданған бөлікте белгіленетін кадр өзгерісі табылмады.',hits,!hits.length);
+  } catch {
+    updateArchive('Бейнені талдау аяқталмады','Басқа қысқа MP4 немесе WebM бейнесін қолданып көріңіз.');
+  } finally {
+    setSearching(false);
+  }
+}
+cameras.forEach((name,index)=>{
+  const box=document.createElement('article');
+  box.className='camera';
+  box.innerHTML='<canvas width="480" height="270"></canvas><video controls playsinline preload="metadata" hidden></video><span class="feed-title"></span><div class="foot"><span class="clock"></span><label hidden>Бейне <input type="file" accept="video/*"></label><label hidden>Басталуы <input type="time" step="1" value="10:25:00"></label></div>';
+  const canvas=box.querySelector('canvas');
+  const video=box.querySelector('video');
+  video.addEventListener('pointerdown',()=>{activeCamera=index;highlight()});
+  video.addEventListener('focus',()=>{activeCamera=index;highlight()});
+  const [file,start]=box.querySelectorAll('input');
+  const time=box.querySelector('.clock');
+  box.querySelector('.feed-title').textContent=cameraName(index);
+  const clip={box,canvas,ctx:canvas.getContext('2d'),video,start,time,file,source:null,url:null,state:'empty'};
+  file.addEventListener('change',()=>{
+    const selected=file.files[0];
+    if(selected) openVideo(clip,selected);
+  });
+  video.addEventListener('loadedmetadata',()=>{
+    if(!clip.source)return;
+    clip.state=Number.isFinite(video.duration)&&video.duration>0?'ready':'error';
+    refreshVideos();
+  });
+  video.addEventListener('error',()=>{
+    if(!clip.source)return;
+    clip.state='error';
+    refreshVideos();
+  });
+  elements.push(clip);
+  byId('feeds').append(box);
+});
+function openVideo(clip,file){
+  setVideoSource(clip,file);
+  videoSelectionChanged();
+}
+function setVideoSource(clip,file){
+  const lastUrl=clip.url;
+  clip.source=file;
+  clip.state=file?'loading':'empty';
+  clip.url=file?URL.createObjectURL(file):null;
+  if(clip.url) clip.video.src=clip.url;
+  else clip.video.removeAttribute('src');
+  clip.video.load();
+  if(lastUrl) URL.revokeObjectURL(lastUrl);
+}
+function videoSelectionChanged(){
+  updateArchive('Жазбалар іздеуге дайындалып жатыр','Суретті жүктеп, іздеуді бастаңыз.');
+  refreshVideos();
+}
+function refreshVideos(){
+  const listed=[];
+  let ready=0,failed=0;
+  for(const [index,clip] of elements.entries()){
+    if(!clip.source) continue;
+    if(clip.state==='ready') ready++;
+    if(clip.state==='error') failed++;
+    const row=document.createElement('li');
+    const note=document.createElement('span');
+    note.textContent=' · '+(clip.state==='ready'?videoTime(clip.video.duration):clip.state==='error'?'ашылмады':'ашылып жатыр');
+    row.append('Видео '+String(index+1).padStart(2,'0')+' · '+clip.source.name,note);
+    listed.push(row);
+  }
+  byId('video-list').replaceChildren(...listed);
+  byId('video-status').textContent=listed.length?'Дайын видео '+ready+' / '+listed.length+'.'+(failed?' '+failed+' файл ашылмады. MP4 немесе WebM файлын тексеріңіз.':''):'Видео таңдалмады.';
+  refreshPhoto();
+}
+byId('bulk-videos').addEventListener('change',event=>{
+  const files=Array.from(event.target.files);
+  if(!files.length)return;
+  event.target.value='';
+  if(files.length>elements.length){
+    byId('video-status').textContent='Бір топқа 16 видеоға дейін таңдаңыз.';
+    return;
+  }
+  for(const [index,clip] of elements.entries()){
+    if(!files[index]&&!clip.source) continue;
+    clip.file.value='';
+    setVideoSource(clip,files[index]??null);
+  }
+  videoSelectionChanged();
+  focusCamera(0);
+});
+function chooseScenario(index){
+  pauseDemo();samplePhoto=false;current=index;
+  const scenario=scenarioList[index];
+  activeCamera=scenario.kind===4?3:scenario.kind===5?2:1;
+  position=scenario.route[activeCamera];
+  selectPage(0);
+  Array.from(byId('scenarios').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  renderFrame();renderFindings();
+}
+scenarioList.forEach((scenario,index)=>{
+  const button=document.createElement('button');
+  button.textContent=scenario.name;
+  button.addEventListener('click',()=>chooseScenario(index));
+  byId('scenarios').append(button);
+});
+function setArchiveMode(enabled){
+  if(scanning) return;
+  pauseDemo();archive=enabled;
+  byId('mode').setAttribute('aria-expanded',String(archive));
+  byId('camera-layout').classList.toggle('archive-layout',archive);
+  byId('photo-search-panel').hidden=!archive;
+  byId('search-history').hidden=!archive;
+  byId('inspection-title').textContent=archive?'Видеолардан фото бойынша іздеу':'Оқиғаны тексеру';
+  byId('mode').textContent=archive?'Сынақ демосын ашу':'Видео мен суреттен іздеу';
+  byId('page-title').textContent=archive?'Видеодан фото бойынша іздеу':'Мектеп қауіпсіздігін бақылау';
+  byId('page-description').textContent=archive?'Видеолар мен суретті жүктеп, ұқсас кадрларды табыңыз.':'Күдікті оқиғаларды белгілеу және 16 камераға дейінгі жазбаларды уақыт бойынша тексеру';
+  byId('source').textContent=archive?'Жергілікті бейнелер':'Сынақ анимациясы';
+  byId('scenarios').hidden=archive;byId('player').hidden=archive;byId('archive-tools').hidden=!archive;byId('demo-photo').hidden=archive;
+  elements.forEach(item=>{
+    item.video.pause();item.video.hidden=!archive;item.canvas.hidden=archive;item.time.hidden=archive;
+    for(const label of item.box.querySelectorAll('label')) label.hidden=!archive;
+  });
+  refreshPhoto();renderFindings();
+}
+byId('mode').addEventListener('click',()=>setArchiveMode(!archive));
+byId('play').addEventListener('click',()=>{
+  if(playing){pauseDemo();return}
+  if(position>=13) position=0;
+  playing=true;byId('play').textContent='Кідірту';animationFrame=requestAnimationFrame(animate);
+});
+byId('timeline').addEventListener('input',event=>{pauseDemo();position=Number(event.target.value);renderFrame()});
+byId('align').addEventListener('click',alignClips);
+byId('scan').addEventListener('click',scanClip);
+byId('review').addEventListener('click',()=>{decisions.set(decisionKey(),'Қаралды');renderDecision()});
+byId('follow').addEventListener('click',()=>{decisions.set(decisionKey(),'Қосымша тексеру');renderDecision()});
+for(let start=0;start<cameras.length;start+=pageSize){
+  const button=document.createElement('button');
+  const pad=value=>String(value).padStart(2,'0');
+  button.textContent='CAM '+pad(start+1)+'–'+pad(start+pageSize);
+  button.addEventListener('click',()=>selectPage(start/pageSize));
+  byId('camera-pages').append(button);
+}
+const photoCanvas=byId('photo-preview');
+const photoContext=photoCanvas.getContext('2d');
+const frame=document.createElement('canvas');
+frame.width=160;
+frame.height=90;
+const frameContext=frame.getContext('2d',{willReadFrequently:true});
+const colorBins=16;
+let photoTemplate, photoLoadId=0, cancelSearch=false;
+
+function colorBin(red,green,blue){
+  const max=Math.max(red,green,blue);
+  const min=Math.min(red,green,blue);
+  const range=max-min;
+  if(max<49 || range<22 || range/max<.23) return max<76?0:max<155?1:max<215?2:3;
+  let hue;
+  if(max===red) hue=(green-blue)/range;
+  else if(max===green) hue=2+(blue-red)/range;
+  else hue=4+(red-green)/range;
+  return 4+Math.round((hue+6)*2)%12;
+}
+function histogram(data){
+  const colors=new Float32Array(colorBins);
+  for(let index=0;index<data.length;index+=4){
+    if(data[index+3]<128) continue;
+    colors[colorBin(data[index],data[index+1],data[index+2])]++;
+  }
+  const total=colors.reduce((sum,count)=>sum+count,0);
+  return total?colors.map(count=>count/total):null;
+}
+function candidate(framePixels,reference){
+  const {data,width,height}=framePixels;
+  const quantized=new Uint8Array(width*height);
+  const seen=new Uint8Array(colorBins);
+  for(let i=0;i<quantized.length;i++){
+    const bin=colorBin(data[4*i],data[4*i+1],data[4*i+2]);
+    quantized[i]=bin;
+    seen[bin]=1;
+  }
+  const available=colors=>colors.reduce((sum,value,bin)=>sum+value*seen[bin],0);
+  if(available(reference.top)<.78 || (reference.bottom && available(reference.bottom)<.78)) return null;
+  const patch=new Uint8Array(colorBins);
+  function overlap(x,y,w,h,colors){
+    patch.fill(0);
+    for(let row=1;row<=5;row++){
+      const offset=(y+Math.floor(row*h/6))*width+x;
+      for(let col=1;col<=5;col++) patch[quantized[offset+Math.floor(col*w/6)]]++;
+    }
+    let score=0;
+    for(let bin=0;bin<colorBins;bin++) score+=Math.min(colors[bin],patch[bin]/25);
+    const uniformNeutral=patch.subarray(0,4).some(count=>count===25);
+    return uniformNeutral?score*.82:score;
+  }
+  let best=null;
+  for(const [w,h] of [[7,9],[12,15],[20,24],[31,38]]){
+    for(let y=3;y<=height-h-2;y+=4){
+      for(let x=2;x<=width-w-2;x+=4){
+        const topScore=overlap(x,y,w,h,reference.top);
+        if(topScore<.78) continue;
+        const top={x,y,w,h};
+        let bottom, bottomScore=0;
+        if(reference.bottom){
+          const lowerWidth=Math.max(5,Math.round(w*.8));
+          const lowerHeight=Math.max(5,Math.round(h*.65));
+          const left=x+Math.round((w-lowerWidth)/2);
+          for(const offset of [.8,1,1.25,1.55,1.9]){
+            const lowerY=y+Math.round(h*offset);
+            if(lowerY+lowerHeight>height) break;
+            const score=overlap(left,lowerY,lowerWidth,lowerHeight,reference.bottom);
+            if(score<=bottomScore) continue;
+            bottomScore=score;
+            bottom={x:left,y:lowerY,w:lowerWidth,h:lowerHeight};
+          }
+          if(bottomScore<.78) continue;
+        }
+        const score=bottom?(topScore+bottomScore)/2:topScore;
+        if(score>=.999) return {top,bottom,score};
+        if(!best||score>best.score) best={top,bottom,score};
+      }
+    }
+  }
+  return best;
+}
+const gridColumns=4, gridRows=6;
+function imageChannels(pixels){
+  const {width,height,data}=pixels;
+  const stride=width+1;
+  const light=new Float32Array(stride*(height+1));
+  const warm=new Float32Array(light.length), cool=new Float32Array(light.length);
+  for(let y=1;y<=height;y++){
+    let l=0,w=0,c=0;
+    for(let x=1;x<=width;x++){
+      const i=((y-1)*width+x-1)*4, p=y*stride+x;
+      const r=data[i],g=data[i+1],b=data[i+2];
+      l+=.299*r+.587*g+.114*b;
+      w+=r-g;
+      c+=b-g;
+      light[p]=light[p-stride]+l;
+      warm[p]=warm[p-stride]+w;
+      cool[p]=cool[p-stride]+c;
+    }
+  }
+  return {width,height,stride,light,warm,cool};
+}
+function sampleCell(image,x,y,w,h,column,row){
+  const left=x+Math.floor(column*w/gridColumns), right=x+Math.floor((column+1)*w/gridColumns);
+  const top=y+Math.floor(row*h/gridRows), bottom=y+Math.floor((row+1)*h/gridRows);
+  const a=top*image.stride+left,b=top*image.stride+right,c=bottom*image.stride+left,d=bottom*image.stride+right;
+  const scale=1/((right-left)*(bottom-top));
+  const sum=channel=>(channel[d]-channel[b]-channel[c]+channel[a])*scale;
+  return {light:sum(image.light),warm:sum(image.warm),cool:sum(image.cool)};
+}
+function buildPhotoTemplate(image){
+  const portrait=image.height>=image.width;
+  const cropX=portrait?.12:.20, cropY=portrait?.29:.24;
+  const x=Math.round(image.width*cropX), y=Math.round(image.height*cropY);
+  const w=Math.round(image.width*(1-2*cropX)), h=Math.round(image.height*(.96-cropY));
+  if(w<gridColumns||h<gridRows) return null;
+  const pixels=photoContext.getImageData(0,0,photoCanvas.width,photoCanvas.height);
+  const channels=imageChannels(pixels);
+  const cells=[];
+  let lightTotal=0;
+  for(let row=0;row<gridRows;row++){
+    for(let col=0;col<gridColumns;col++){
+      const cell=sampleCell(channels,x,y,w,h,col,row);
+      cells.push(cell);
+      lightTotal+=cell.light;
+    }
+  }
+  const anchors=[5,17,10,14,1,21];
+  const order=anchors.concat(cells.map((_,i)=>i).filter(i=>!anchors.includes(i)));
+  const normal=order.map(i=>cells[i]);
+  const mirrored=order.map(i=>cells[Math.floor(i/gridColumns)*gridColumns+gridColumns-1-i%gridColumns]);
+  return {cells,normal,mirrored,order,aspect:w/h,mean:lightTotal/cells.length};
+}
+function matchPhoto(pixels,template){
+  const {width,height,stride,light,warm,cool}=imageChannels(pixels);
+  const count=template.cells.length;
+  const observedLight=new Float32Array(count);
+  const observedWarm=new Float32Array(count);
+  const observedCool=new Float32Array(count);
+  const {normal,mirrored}=template;
+  let best=null;
+
+  function scan(w,h,range){
+    if(w<gridColumns||h<gridRows||w>width||h>height)return;
+    const offsets=template.order.map(index=>{
+      const col=index%gridColumns,row=Math.floor(index/gridColumns);
+      const left=Math.floor(col*w/gridColumns),right=Math.floor((col+1)*w/gridColumns);
+      const top=Math.floor(row*h/gridRows),bottom=Math.floor((row+1)*h/gridRows);
+      return {a:top*stride+left,b:top*stride+right,c:bottom*stride+left,d:bottom*stride+right,
+        normalize:1/((right-left)*(bottom-top))};
+    });
+    const minX=range?Math.max(0,range.x-4):0, maxX=range?Math.min(width-w,range.x+4):width-w;
+    const minY=range?Math.max(0,range.y-4):0, maxY=range?Math.min(height-h,range.y+4):height-h;
+    const dx=range?1:Math.max(3,Math.round(w/8)), dy=range?1:Math.max(3,Math.round(h/9));
+    if(minX>maxX||minY>maxY)return;
+    for(let y=minY;;y=Math.min(maxY,y+dy)){
+      for(let x=minX;;x=Math.min(maxX,x+dx)){
+        const base=y*stride+x;
+        let total=0;
+        for(let i=0;i<count;i++){
+          const {a,b,c,d,normalize}=offsets[i];
+          const lightValue=(light[base+d]-light[base+b]-light[base+c]+light[base+a])*normalize;
+          observedLight[i]=lightValue;
+          observedWarm[i]=(warm[base+d]-warm[base+b]-warm[base+c]+warm[base+a])*normalize;
+          observedCool[i]=(cool[base+d]-cool[base+b]-cool[base+c]+cool[base+a])*normalize;
+          total+=lightValue;
+        }
+        const mean=total/count;
+        const shift=Math.max(-28,Math.min(28,mean-template.mean));
+        const offsetPenalty=Math.abs(shift)*.2*count;
+        for(const reference of [normal,mirrored]){
+          let distance=offsetPenalty, contrast=0;
+          const rejection=best?(1-best.score)*count*112:Infinity;
+          for(let i=0;i<count;i++){
+            const ref=reference[i];
+            distance+=.52*Math.abs(observedLight[i]-ref.light-shift)+
+              .22*(Math.abs(observedWarm[i]-ref.warm)+Math.abs(observedCool[i]-ref.cool));
+            if(distance>=rejection)break;
+            contrast+=Math.abs((observedLight[i]-mean)-(ref.light-template.mean));
+          }
+          if(distance>=rejection)continue;
+          const score=1-distance/(count*112)-.26*contrast/(count*85);
+          if(!best||score>best.score)best={top:{x,y,w,h},score};
+        }
+        if(best?.score>.995)return;
+        if(x===maxX)break;
+      }
+      if(y===maxY)break;
+    }
+  }
+
+  for(let h=10;h<=height*.95;h=Math.max(h+1,Math.round(h*1.19))){
+    for(const shape of [.76,1,1.26]){
+      scan(Math.max(7,Math.round(h*template.aspect*shape)),h);
+      if(best?.score>.995)return best;
+    }
+  }
+  if(best&&best.score>=.70){
+    const {x,y,w,h}=best.top;
+    for(const factor of [.92,1,1.08]){
+      const nextW=Math.round(w*factor), nextH=Math.round(h*factor);
+      scan(nextW,nextH,{x:x+Math.round((w-nextW)/2),y:y+Math.round((h-nextH)/2)});
+    }
+  }
+  return best;
+}
+function thumbnail(match){
+  const preview=document.createElement('canvas');
+  preview.width=160;preview.height=90;
+  const ctx=preview.getContext('2d');
+  ctx.drawImage(frame,0,0,preview.width,preview.height);
+  const scaleX=preview.width/frame.width, scaleY=preview.height/frame.height;
+  const outline=box=>ctx.strokeRect(box.x*scaleX,box.y*scaleY,box.w*scaleX,box.h*scaleY);
+  ctx.strokeStyle='#d2f778';
+  ctx.lineWidth=2;
+  const top=match.top;
+  outline(top);
+  if(match.bottom){
+    const bottom=match.bottom;
+    ctx.strokeStyle='#ffcc76';
+    outline(bottom);
+  }
+  return preview.toDataURL('image/jpeg',.65);
+}
+function refreshPhoto(){
+  byId('search-photo').disabled=scanning;
+  byId('clear-photo').hidden=photoCanvas.hidden;
+}
+function clearReference(){
+  photoLoadId++;
+  photoTemplate=null;
+  photoCanvas.hidden=true;
+  photoContext.clearRect(0,0,photoCanvas.width,photoCanvas.height);
+  byId('photo').value='';
+  byId('photo-status').textContent='Іздеуді бастау үшін сурет жүктеңіз.';
+  refreshPhoto();
+}
+byId('clear-photo').addEventListener('click',clearReference);
+byId('photo').addEventListener('change',()=>{
+  const file=byId('photo').files[0];
+  if(!file)return;
+  const loadId=++photoLoadId;
+  const source=URL.createObjectURL(file);
+  const image=new Image();
+  photoTemplate=null;
+  photoCanvas.hidden=true;
+  byId('photo-status').textContent='Сурет ашылып жатыр.';
+  refreshPhoto();
+  image.onload=()=>{
+    URL.revokeObjectURL(source);
+    if(loadId!==photoLoadId)return;
+    const scale=Math.min(1,420/image.width,320/image.height);
+    photoCanvas.width=Math.max(8,Math.round(image.width*scale));
+    photoCanvas.height=Math.max(8,Math.round(image.height*scale));
+    photoContext.drawImage(image,0,0,photoCanvas.width,photoCanvas.height);
+    photoCanvas.hidden=false;
+    photoTemplate=buildPhotoTemplate(photoCanvas);
+    byId('photo-status').textContent=photoTemplate?'Сурет дайын. «Осы видеолардан іздеу» батырмасын басыңыз.':'Сурет тым кішкентай. Басқа сурет таңдаңыз.';
+    refreshPhoto();
+  };
+  image.onerror=()=>{
+    URL.revokeObjectURL(source);
+    if(loadId!==photoLoadId)return;
+    byId('photo-status').textContent='Сурет ашылмады. JPEG, PNG немесе WebP файлын таңдаңыз.';
+  };
+  image.src=source;
+});
+function setSearching(value){
+  scanning=value;
+  const controls='#archive-tools input,#photo-search-panel input,#photo-search-panel select,#feeds input,#mode,#align,#scan,#clear-photo,.camera-pages button';
+  for(const control of document.querySelectorAll(controls)) control.disabled=value;
+  for(const item of elements) item.video.controls=!value;
+  refreshPhoto();
+}
+function videoTime(seconds,precise=false){
+  const whole=Math.floor(seconds);
+  const pad=value=>String(value).padStart(2,'0');
+  const hours=Math.floor(whole/3600);
+  const minutes=pad(Math.floor(whole/60)%60);
+  const remainder=pad(whole%60);
+  const fraction=precise?Math.round((seconds-whole)*100):0;
+  const timestamp=hours?pad(hours)+':'+minutes+':'+remainder:minutes+':'+remainder;
+  return fraction?timestamp+','+pad(fraction):timestamp;
+}
+function loadAnalysisVideo(video,url){
+  return new Promise((resolve,reject)=>{
+    function clean(){
+      clearTimeout(timeout);
+      video.removeEventListener('loadeddata',ready);
+      video.removeEventListener('error',fail);
+    }
+    function ready(){clean();resolve()}
+    function fail(){clean();reject(new Error('Video could not be decoded'))}
+    const timeout=setTimeout(fail,12000);
+    video.addEventListener('loadeddata',ready);
+    video.addEventListener('error',fail);
+    video.src=url;
+    video.load();
+  });
+}
+async function readVideoFrame(video){
+  for(let attempt=0;attempt<3;attempt++){
+    frameContext.clearRect(0,0,frame.width,frame.height);
+    frameContext.drawImage(video,0,0,frame.width,frame.height);
+    const pixels=frameContext.getImageData(0,0,frame.width,frame.height);
+    if(pixels.data[3]===255) return pixels;
+    await new Promise(resolve=>setTimeout(resolve,25));
+  }
+  throw new Error('Frame not available');
+}
+async function searchPhoto(){
+  if(scanning)return;
+  const status=byId('photo-status');
+  if(elements.some(item=>item.state==='loading')){
+    status.textContent='Видео әлі ашылып жатыр. «Дайын видео» саны жаңарғанда қайта басыңыз.';
+    return;
+  }
+  const selected=elements.flatMap((item,camera)=>item.state==='ready'?[{item,camera}]:[]);
+  if(!selected.length){
+    status.textContent=elements.some(item=>item.state==='error')
+      ?'Видео ашылмады. MP4 немесе WebM форматындағы файлды қайта таңдаңыз.'
+      :'Алдымен «Видео файлдары» арқылы кемінде бір видео таңдаңыз.';
+    byId('video-disclosure').open=true;
+    byId('bulk-videos').focus();
+    return;
+  }
+  if(!photoTemplate){
+    status.textContent='Іздеу үшін жарамды сурет таңдаңыз.';
+    byId('photo').focus();
+    return;
+  }
+  const step=Number(byId('sample-step').value);
+  const threshold=Number(byId('similarity-min').value)/100;
+  const progress=byId('photo-progress');
+  const stop=byId('cancel-photo');
+  const hits=[];
+  const video=document.createElement('video');
+  video.preload='auto';
+  video.muted=true;
+  video.playsInline=true;
+  let inspected=0,failed=0,skipped=0,lastStatus=0;
+  const unavailable=elements.filter(item=>item.state==='error').length;
+  setSearching(true);
+  cancelSearch=false;
+  progress.max=selected.reduce((total,{item})=>total+Math.ceil(item.video.duration/step),0);
+  progress.value=0;
+  progress.hidden=stop.hidden=false;
+  updateArchive('Ұқсас кадрлар ізделіп жатыр','Файлдар басынан аяғына дейін '+step+' секунд аралықпен тексеріледі.');
+  try{
+    for(const {item,camera} of selected){
+      if(cancelSearch)break;
+      const name='Видео '+String(camera+1).padStart(2,'0')+' · '+item.source.name;
+      const samples=Math.ceil(item.video.duration/step);
+      let processed=0,previousMatch=-Infinity,segment=null;
+      const clipHits=[];
+      function saveSegment(){
+        if(!segment)return;
+        clipHits.push(segment);
+        if(clipHits.length>24){
+          clipHits.sort((a,b)=>b.score-a.score||a.seconds-b.seconds);
+          clipHits.pop();
+          skipped++;
+        }
+        segment=null;
+      }
+      try{
+        await loadAnalysisVideo(video,item.url);
+        const scale=Math.min(300/video.videoWidth,200/video.videoHeight);
+        frame.width=Math.max(8,Math.round(video.videoWidth*scale));
+        frame.height=Math.max(8,Math.round(video.videoHeight*scale));
+        for(let sample=0;sample<samples&&!cancelSearch;sample++){
+          const seconds=sample*step;
+          if(sample===0||performance.now()-lastStatus>=2000){
+            byId('photo-status').textContent=name+' · '+videoTime(seconds)+' / '+videoTime(video.duration);
+            lastStatus=performance.now();
+          }
+          if(Math.abs(video.currentTime-seconds)>.02 || video.readyState<2 || video.seeking) await seek(video,seconds);
+          if(cancelSearch)break;
+          const pixels=await readVideoFrame(video);
+          const match=matchPhoto(pixels,photoTemplate);
+          if(match&&match.score>=threshold){
+            if(seconds-previousMatch>2*step) saveSegment();
+            if(!segment||match.score>segment.score){
+              segment={camera,seconds,note:name,score:match.score,thumbnail:thumbnail(match)};
+            }
+            previousMatch=seconds;
+          }
+          processed++;
+          progress.value++;
+        }
+        if(processed===samples) inspected++;
+      }catch{
+        failed++;
+        progress.value+=samples-processed;
+      }finally{
+        saveSegment();
+        hits.push(...clipHits);
+      }
+    }
+    hits.sort((a,b)=>b.score-a.score||a.camera-b.camera||a.seconds-b.seconds);
+    const report=(cancelSearch?'Іздеу тоқтатылды. ':'')+
+      (unavailable+failed?'Ашылмаған не толық тексерілмеген файл: '+(unavailable+failed)+'. ':'')+
+      (skipped?'Әр видеодан ең жоғары балл алған 24 үзіндіге дейін көрсетілді. ':'')+
+      (hits.length?'Кадрды ашып тексеріңіз. Пайыз суреттердің ұқсастық балын көрсетеді.':Math.round(threshold*100)+'% немесе одан жоғары балл алған кадр табылмады.');
+    updateArchive(hits.length?'Табылған кадрлар · '+hits.length:cancelSearch?'Іздеу тоқтатылды':'Ұқсас кадр табылмады',report,hits,!hits.length);
+    const total=selected.length+unavailable;
+    addSearchHistory({inspected,total,threshold,hits,cancelled:cancelSearch});
+    byId('photo-status').textContent='Толық тексерілген видео '+inspected+' / '+total+'.';
+  }finally{
+    video.removeAttribute('src');
+    video.load();
+    progress.hidden=stop.hidden=true;
+    setSearching(false);
+  }
+}
+byId('search-photo').addEventListener('click',searchPhoto);
+byId('cancel-photo').addEventListener('click',()=>{cancelSearch=true});
+byId('demo-photo').addEventListener('click',()=>{
+  pauseDemo();
+  samplePhoto=true;
+  frame.width=160;frame.height=90;
+  for(const button of byId('scenarios').children) button.setAttribute('aria-pressed','false');
+  const demoSwatch=color=>{
+    frameContext.fillStyle=color;
+    frameContext.fillRect(0,0,1,1);
+    return histogram(frameContext.getImageData(0,0,1,1).data);
+  };
+  const reference={top:demoSwatch(shirtColor),bottom:demoSwatch(trousersColor)};
+  const matches=[];
+  for(const [camera,item] of elements.entries()){
+    for(let seconds=1;seconds<13;seconds++){
+      drawCamera(item,camera,seconds);
+      frameContext.drawImage(item.canvas,0,0,frame.width,frame.height);
+      const match=candidate(frameContext.getImageData(0,0,frame.width,frame.height),reference);
+      if(!match)continue;
+      matches.push({camera,seconds,stamp:base+seconds,note:cameraName(camera),thumbnail:thumbnail(match)});
+      break;
+    }
+  }
+  matches.sort((a,b)=>a.stamp-b.stamp);
+  sampleMatches={title:'Суретпен іздеу демосы',reason:'Үлгі сурет 16 камераның жасанды кадрларымен салыстырылды.',hits:matches,quiet:true};
+  position=matches[0]?.seconds??2;
+  focusCamera(matches[0]?.camera??0);
+  renderFindings();
+});
+
+const historyKey='mektep-qalqan-search-history-v1';
+const historyDate=new Intl.DateTimeFormat('kk-KZ',{
+  dateStyle:'short',timeStyle:'short',timeZone:'Asia/Qyzylorda'
+});
+let historyEntries=[];
+let historyPersistent=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(historyKey)??'[]');
+  if(Array.isArray(saved)) historyEntries=saved.filter(entry=>Number.isFinite(entry?.date)&&Array.isArray(entry?.hits)).slice(0,20);
+}catch{historyPersistent=false}
+
+function saveSearchHistory(){
+  try {
+    localStorage.setItem(historyKey,JSON.stringify(historyEntries));
+    historyPersistent=true;
+  }catch{historyPersistent=false}
+}
+function addSearchHistory({inspected,total,threshold,hits,cancelled}){
+  const record={
+    date:Date.now(),inspected,total,threshold,cancelled,
+    hits:hits.map(hit=>{
+      const file=elements[hit.camera].source;
+      return {camera:hit.camera,seconds:hit.seconds,score:hit.score,
+        file:{name:file.name,size:file.size,modified:file.lastModified}};
+    })
+  };
+  historyEntries=[record,...historyEntries].slice(0,20);
+  saveSearchHistory();
+  renderSearchHistory();
+}
+function renderSearchHistory(){
+  const list=byId('history-list');
+  byId('history-count').textContent=historyEntries.length?' · '+historyEntries.length:'';
+  byId('history-empty').hidden=historyEntries.length>0;
+  byId('history-clear').hidden=!historyEntries.length;
+  byId('history-description').textContent=historyPersistent
+    ?'Осы браузерде соңғы 20 іздеу сақталады. Үзіндіні қайта ашу үшін бастапқы видео файлын таңдаңыз.'
+    :'Бұл браузерде тарих осы бет ашық кезде қолжетімді. Үзіндіні қайта ашу үшін бастапқы видео файлын таңдаңыз.';
+  list.replaceChildren(...historyEntries.map(entry=>{
+    const item=document.createElement('details');
+    item.className='history-entry';
+    const summary=document.createElement('summary');
+    const when=document.createElement('time');
+    when.dateTime=new Date(entry.date).toISOString();
+    when.textContent=historyDate.format(entry.date);
+    summary.append(when,' · '+entry.inspected+'/'+entry.total+' видео · '+entry.hits.length+' үзінді');
+    item.append(summary);
+    const info=document.createElement('p');
+    info.className='muted';
+    info.textContent='Ұқсастық шегі '+Math.round(entry.threshold*100)+'%'+(entry.cancelled?' · Іздеу тоқтатылды':'');
+    item.append(info);
+    const results=document.createElement('div');
+    results.className='route history-results';
+    for(const hit of entry.hits){
+      const button=document.createElement('button');
+      const label=document.createElement('span');
+      label.className='hit-name';
+      label.textContent='Видео '+String(hit.camera+1).padStart(2,'0')+' · '+hit.file.name;
+      const meta=document.createElement('span');
+      meta.className='hit-meta';
+      const score=document.createElement('strong');
+      score.className='hit-score';
+      score.textContent=scoreText(hit.score);
+      const time=document.createElement('time');
+      time.textContent=videoTime(hit.seconds,true);
+      meta.append(score,time);
+      button.append(label,meta);
+      button.addEventListener('click',()=>{
+        const camera=elements.findIndex(({source,state,video})=>state==='ready'&&source&&
+          source.name===hit.file.name&&source.size===hit.file.size&&source.lastModified===hit.file.modified&&hit.seconds<video.duration);
+        if(camera<0){
+          byId('history-status').textContent='Үзіндіні ашу үшін «'+hit.file.name+'» бастапқы видео файлын қайта жүктеңіз.';
+          return;
+        }
+        byId('history-status').textContent='';
+        openClipAt(camera,hit.seconds);
+      });
+      results.append(button);
+    }
+    item.append(results);
+    return item;
+  }));
+}
+byId('history-clear').addEventListener('click',()=>{
+  if(!window.confirm('Іздеу тарихының бәрін тазартасыз ба?'))return;
+  historyEntries=[];
+  saveSearchHistory();
+  byId('history-status').textContent='Іздеу тарихы тазартылды.';
+  renderSearchHistory();
+});
+renderSearchHistory();
+
+chooseScenario(0);
+setArchiveMode(true);
+</script>
+</body>
+</html>
